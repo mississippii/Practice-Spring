@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans
+             http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <!-- Students: constructor-arg for required values, property for an optional one -->
+    <bean id="st1" class="org.example.model.Student">
+        <constructor-arg name="roll" value="5"/>
+        <constructor-arg name="name" value="Tanvir"/>
+    </bean>
+
+    <bean id="st2" class="org.example.model.Student">
+        <constructor-arg name="roll" value="3"/>
+        <constructor-arg name="name" value="Naima"/>
+        <property name="maxCourses" value="1"/>
+    </bean>
+
+    <!-- Courses: setter injection, ref to another bean, init and destroy methods -->
+    <bean id="springCourse" class="org.example.model.Course" init-method="open" destroy-method="close">
+        <property name="title" value="Spring Core"/>
+        <property name="capacity" value="2"/>
+        <property name="leader" ref="st1"/>
+    </bean>
+
+    <bean id="javaCourse" class="org.example.model.Course" init-method="open" destroy-method="close">
+        <property name="title" value="Java"/>
+        <property name="capacity" value="1"/>
+        <property name="leader" ref="st2"/>
+    </bean>
+
+</beans>
